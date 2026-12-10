@@ -13,14 +13,30 @@
 (function(){
 "use strict";
 const list=document.querySelector("main ul"), edit=document.getElementById("edit"), tools=document.getElementById("tools"), status=document.getElementById("status"), output=document.getElementById("export");
-const key="logic-study-labs:index-customization:v1";
+const key="logic-study-labs:index-customization:v2", legacyKey="logic-study-labs:index-customization:v1";
 const presetNumbers={"./logic-final-study-lab/":"0","./fol-syntax-study-lab/":"0-1","./substitution-study-lab/":"0-2","./logic-final-core-eight/":"1","./completed-tableau-study-lab/":"1-1","./substitution-final-practice/":"5","./logic-final-practice-lab/":"6","./logic-notation-satisfaction-lab/":""}, presetOrder=["./logic-final-study-lab/","./fol-syntax-study-lab/","./substitution-study-lab/","./logic-final-core-eight/","./completed-tableau-study-lab/","./substitution-final-practice/","./logic-final-practice-lab/","./logic-notation-satisfaction-lab/"];
 function preset(items){const rank=new Map(presetOrder.map((p,i)=>[p,i]));return items.map(x=>({...x,number:Object.prototype.hasOwnProperty.call(presetNumbers,x.path)?presetNumbers[x.path]:x.number})).sort((a,b)=>(rank.get(a.path)??999)-(rank.get(b.path)??999));}
 const defaults=preset(Array.from(list.querySelectorAll("li")).map(li=>({path:li.querySelector("a").getAttribute("href"),number:"",title:li.querySelector("a").textContent,description:li.querySelector("p").textContent})));
 const clone=x=>x.map(item=>({...item}));
 function merge(raw){const known=new Map(defaults.map(x=>[x.path,x])), result=[];if(Array.isArray(raw))for(const item of raw){if(!item||!known.has(item.path))continue;const base=known.get(item.path);result.push({...base,number:typeof item.number==="string"?item.number:base.number,title:typeof item.title==="string"&&item.title.trim()?item.title:base.title,description:typeof item.description==="string"?item.description:base.description});known.delete(item.path);}for(const item of known.values())result.push({...item});return result;}
+function migrateLegacy(raw){
+  const merged=merge(raw);
+  // Old flat lists have no hierarchy numbers. Keep edited text, but apply the new default hierarchy.
+  const hasNumbers=Array.isArray(raw)&&raw.some(x=>x&&typeof x.number==="string"&&x.number.trim()&&defaults.some(d=>d.path===x.path));
+  return hasNumbers?merged:preset(merged);
+}
 let saved=clone(defaults);
-try{saved=merge(JSON.parse(localStorage.getItem(key)||"null"));}catch(e){status.textContent="저장된 목록 설정을 읽을 수 없어 기본 목록을 표시합니다.";}
+try{
+  const current=localStorage.getItem(key);
+  if(current!==null){saved=merge(JSON.parse(current));}
+  else{
+    const legacy=localStorage.getItem(legacyKey);
+    if(legacy!==null){
+      saved=migrateLegacy(JSON.parse(legacy));
+      try{localStorage.setItem(key,JSON.stringify(saved));}catch(e){}
+    }
+  }
+}catch(e){status.textContent="저장된 목록 설정을 읽을 수 없어 기본 목록을 표시합니다.";}
 let draft=clone(saved), editing=false;
 function element(tag,text,cls){const e=document.createElement(tag);if(text!==undefined)e.textContent=text;if(cls)e.className=cls;return e;}
 function control(label,value,change,multi){const wrapper=element("label",label), input=element(multi?"textarea":"input");if(!multi)input.type="text";input.value=value;input.addEventListener("input",()=>{change(input.value);output.hidden=true;});wrapper.append(input);return wrapper;}
