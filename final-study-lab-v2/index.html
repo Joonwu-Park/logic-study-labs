@@ -195,7 +195,7 @@ I,s\models(\forall x)A
 <details><summary>Pf. — Truth Lemma의 f-∀ case</summary>
 <p>가정: \(f:(\forall x)A\in B\). \(B\)가 completed이므로 어떤 constant \(c\)에 대해 \(f:A_x(c)\in B\).</p>
 \[
-d(A_x(c))=d(A)<d((\forall x)A).
+d(A_x(c))=d(A)&lt;d((\forall x)A).
 \]
 <p>따라서 IH에 의해 \(I\not\models A_x(c)\).</p>
 <p>Induced interpretation의 정의로 \(D=\mathrm{Const}\), \(F(a)=a\)이므로 모든 domain 원소가 constant에 의해 지칭된다. Lemma 3에 의해</p>
@@ -208,7 +208,7 @@ I\models(\forall x)A\iff
 <details><summary>Exam Answer — HW7 Q5 영문 증명</summary>
 <p>Suppose that \(f:(\forall x)A\) appears in \(B\). Since \(B\) is completed, by the \(f-\forall\) rule, there is a constant \(c\) such that \(f:A_x(c)\) appears in \(B\). Notice that</p>
 \[
-d(A_x(c))=d(A)<d((\forall x)A).
+d(A_x(c))=d(A)&lt;d((\forall x)A).
 \]
 <p>By the induction hypothesis, \(A_x(c)\) is false in \(I\). Since \(I\) is induced by \(B\), \(D=\mathrm{Const}\) and \(F(a)=a\) for every constant \(a\). Thus every element of \(D\) is denoted by some constant.</p>
 <p>By Lemma 3, \((\forall x)A\) is true in \(I\) if and only if \(A_x(a)\) is true in \(I\) for every constant \(a\). Since \(A_x(c)\) is false in \(I\), \((\forall x)A\) is false in \(I\). \(\square\)</p>
