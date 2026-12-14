@@ -4,6 +4,7 @@
 
 ## 적용 지침
 
+- Connective의 연산은 \(\bar{\neg}_X,\bar{\circ}_X\)로 표기한다. 아래 첨자는 WFF, TV 또는 일반 집합 X이다. 함수의 extension은 \(\bar h,\bar v,\bar s\)로 표기한다.
 - PROP, Var, Const, Ind, WFF, Tab처럼 직관적 집합명을 유지한다. Tab은 T만 대문자.
 - Object language와 meta-language를 구분한다. Meta-level conjunction은 `\&`, disjunction은 `\mathsf{or}`, negation은 `\mathsf{not}`; implication은 `\Rightarrow`.
 - open, closed, completed 등은 자연어로 표현한다. `comp.`는 completed의 영어 약어이다. 별도의 postfix/prefix 성질 predicate를 만들지 않는다. Satisfiability는 필요할 때 존재 명제를 직접 작성한다.
@@ -93,27 +94,29 @@ PL에서 \(\bar S\)는 S를 포함하고 허용된 connective에 대해 닫힌 �
 \circ\in\mathrm{Conn}_2.
 \]
 **General operations**
+Connective 위의 bar는 해당 집합 X 위에 지정된 연산을 뜻한다. X만으로 연산이 자동으로 정해지는 것은 아니며 recursion theorem에서는 이 연산들을 가정한다. 함수 위의 bar는 extension을 뜻한다.
 \[
-\mathrm{Un}_X(\neg):X\to X,\quad
-\mathrm{Bin}_X(\circ):X^2\to X.
+\bar{\neg}_X:X\to X,\quad
+\bar{\circ}_X:X^2\to X.
 \]
 **Syntax constructors**
 \[
-\mathrm{Un}_{\mathrm{syn}}:=\mathrm{Un}_{\mathrm{WFF}},\quad
-\mathrm{Bin}_{\mathrm{syn}}:=\mathrm{Bin}_{\mathrm{WFF}}.
+\bar{\neg}_{\mathrm{WFF}}:\mathrm{WFF}\to\mathrm{WFF},\quad
+\bar{\circ}_{\mathrm{WFF}}:\mathrm{WFF}^2\to\mathrm{WFF}.
 \]
 \[
-\mathrm{Un}_{\mathrm{syn}}(\neg)(A):=\neg A
+\bar{\neg}_{\mathrm{WFF}}(A):=\neg A
 \]
 \[
-\mathrm{Bin}_{\mathrm{syn}}(\circ)(A,C):=(A\circ C).
+\bar{\circ}_{\mathrm{WFF}}(A,C):=(A\circ C).
 \]
 이전 \(\varepsilon_{\neg},\varepsilon_\circ\)에 해당한다.
 **Semantic operations**
 \[
-\mathrm{Un}_{\mathrm{sem}}:=\mathrm{Un}_{\mathrm{TV}},\quad
-\mathrm{Bin}_{\mathrm{sem}}:=\mathrm{Bin}_{\mathrm{TV}}.
+\bar{\neg}_{\mathrm{TV}}:\mathrm{TV}\to\mathrm{TV},\quad
+\bar{\circ}_{\mathrm{TV}}:\mathrm{TV}^2\to\mathrm{TV}.
 \]
+예: \(\bar{\neg}_{\mathrm{TV}}(t)=f\), \(\bar{\land}_{\mathrm{TV}}(t,f)=f\).
 이전 \(g_{\neg},g_\circ\)에 해당한다.
 **PL Recursion Theorem**
 집합 X, \(h:\mathrm{PROP}\to X\) 및 위 unary/binary operations가 주어지면 유일한 \(\bar h:\mathrm{WFF}\to X\)가 존재하여
@@ -121,16 +124,16 @@ PL에서 \(\bar S\)는 S를 포함하고 허용된 connective에 대해 닫힌 �
 \bar h(P)=h(P)
 \]
 \[
-\bar h(\neg A)=\mathrm{Un}_X(\neg)(\bar h(A))
+\bar h(\neg A)=\bar{\neg}_X(\bar h(A))
 \]
 \[
-\bar h(A\circ C)=\mathrm{Bin}_X(\circ)(\bar h(A),\bar h(C)).
+\bar h(A\circ C)=\bar{\circ}_X(\bar h(A),\bar h(C)).
 \]
 Construction sequence는 \(\langle A_1,\ldots,A_n\rangle\)로 나타낸다.
 
 Unique readability가 constructor를 유일하게 결정한다. 각 compound formula의 값은 더 작은 degree를 가진 subformula들의 값에서 결정한다. Degree별 부분 함수를 구성하여 합치면 존재성을, 두 확장에 대한 귀납법으로 유일성을 얻는다. Boolean extension은 X=TV인 경우다.
 
-**핵심:** Un/Bin의 아래 첨자는 연산의 대상 집합이다. Syntax와 semantic 연산을 혼동하지 않는다.
+**핵심:** Connective 위의 bar는 대응 연산이고 아래 첨자는 연산의 대상 집합이다. Syntax와 semantic 연산을 혼동하지 않는다.
 
 ## 4. Formula Structure · Degree
 
@@ -179,10 +182,10 @@ v:\mathrm{PROP}\to\mathrm{TV}
 \]
 부분 언어에서는 \(v:S\to\mathrm{TV}\), \(\bar v:\bar S\to\mathrm{TV}\).
 \[
-\bar v(\neg A)=\mathrm{Un}_{\mathrm{sem}}(\neg)(\bar v(A))
+\bar v(\neg A)=\bar{\neg}_{\mathrm{TV}}(\bar v(A))
 \]
 \[
-\bar v(A\circ C)=\mathrm{Bin}_{\mathrm{sem}}(\circ)(\bar v(A),\bar v(C)).
+\bar v(A\circ C)=\bar{\circ}_{\mathrm{TV}}(\bar v(A),\bar v(C)).
 \]
 \[
 \lbrack\lbrack A\rbrack\rbrack_v:=\bar v(A).
@@ -267,7 +270,7 @@ I,s\models(A\supset C)\Leftrightarrow
 I,s\models(A\equiv C)\Leftrightarrow
 ((I,s\models A)\Leftrightarrow(I,s\models C)).
 \]
-PL에서는 I,s 대신 v를 사용한다. Truth-value function은 Un_sem과 Bin_sem으로 표현할 수 있다.
+PL에서는 I,s 대신 v를 사용한다. Truth-value function은 \(\bar{\neg}_{\mathrm{TV}},\bar{\circ}_{\mathrm{TV}}\)로 표현한다.
 
 \[
 I,s\not\models(A\supset C)\Leftrightarrow
@@ -707,11 +710,11 @@ L_0,L_1,\mathrm{Sym},E,\mathrm{PROP},S,\bar S
 \]
 **Operations**
 \[
-\mathrm{Un}_X(\neg),\mathrm{Bin}_X(\circ),\
-\mathrm{Un}_{\mathrm{syn}},\mathrm{Bin}_{\mathrm{syn}}
+\bar{\neg}_X,\bar{\circ}_X,\
+\bar{\neg}_{\mathrm{WFF}},\bar{\circ}_{\mathrm{WFF}}
 \]
 \[
-\mathrm{Un}_{\mathrm{sem}},\mathrm{Bin}_{\mathrm{sem}},\
+\bar{\neg}_{\mathrm{TV}},\bar{\circ}_{\mathrm{TV}},\
 h,\bar h
 \]
 **Semantics**
@@ -753,6 +756,6 @@ v_B,\bar v_B,I_B
 S는 PROP의 부분집합, B는 branch, A,C,X,Y는 일반 formula, T는 tableau, u는 individual symbol, t,f는 truth values/signs, v는 PL assignment, s는 FOL assignment, h는 일반 recursion function, I는 interpretation, Ind는 individual symbol 집합 전용이다.
 PL과 FOL을 동시에 다룰 때는 \(\mathrm{WFF}_0,\mathrm{WFF}_1,\mathrm{Tab}_0,\mathrm{Tab}_1\)처럼 language index를 붙인다.
 기존 \(\mathrm{Asn}(I)=\mathrm{Ass}_D\), \(s\models_I A\)와 \(I,s\models A\)는 호환 표기이며, 앞으로 후자를 기본으로 한다.
-Un/Bin, 자연어 약어, meta operators는 개인 필기 규약이다. 강의 공식 기호와 구별하고 시험에서 최초 사용 시 정의한다.
+connective bar, 자연어 약어, meta operators는 개인 필기 규약이다. 강의 공식 기호와 구별하고 시험에서 최초 사용 시 정의한다.
 
-**핵심:** 최신 버전 기준: PROP, Tab, Un/Bin, meta-level &, or, not. 성질은 자연어, satisfiability는 존재 명제. 기존 x-variant 표기는 유지한다.
+**핵심:** 최신 버전 기준: PROP, Tab, connective bar, meta-level &, or, not. 성질은 자연어, satisfiability는 존재 명제. 기존 x-variant 표기는 유지한다.
