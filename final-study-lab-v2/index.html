@@ -10,17 +10,258 @@
 *{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:18px}body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.6 system-ui,-apple-system,sans-serif}a{color:var(--accent);text-decoration:none}a:hover{text-decoration:underline}main{max-width:1040px;margin:0 auto;padding:26px 24px 64px}.back{font-size:.9rem}.layout{display:grid;grid-template-columns:235px minmax(0,1fr);gap:22px;align-items:start;margin-top:22px}.sidebar{position:sticky;top:20px;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:17px}.sidebar h2{font-size:.83rem;color:var(--muted);margin:0 0 10px}.sidebar a{display:block;font-size:.85rem;line-height:1.4;padding:9px 0}.panel{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:24px}.top{display:flex;justify-content:space-between;align-items:center;gap:16px}.eyebrow,.status,.hint{color:var(--muted);font-size:.83rem;margin:0}h1{font-size:clamp(1.45rem,4vw,2rem);line-height:1.25;margin:3px 0 0;letter-spacing:-.025em}.count{font-size:1.55rem;font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}.progress{height:9px;margin:17px 0 9px;border-radius:999px;background:var(--track);overflow:hidden}.bar{height:100%;width:0;background:var(--green);border-radius:inherit;transition:width .18s}.unit{border-top:1px solid var(--line);padding:22px 0 18px}.unit:first-of-type{margin-top:20px}.unit-head{display:flex;justify-content:space-between;gap:12px;align-items:start}.unit h2{font-size:1.08rem;line-height:1.4;margin:0 0 5px}.meta{display:flex;flex-direction:column;text-align:right;white-space:nowrap;color:var(--muted);font-size:.86rem}.unit-count{font-variant-numeric:tabular-nums;font-size:.77rem}.items{margin-top:10px}.task{display:flex;gap:11px;align-items:flex-start;padding:7px 0;cursor:pointer}.task input{width:18px;height:18px;margin:4px 0 0;accent-color:var(--green);flex:none}.task input:checked+span{text-decoration:line-through;color:var(--muted)}.task:focus-within{outline:2px solid var(--accent);outline-offset:2px;border-radius:4px}.total{border-top:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:14px;padding:18px 0}.total strong{font-size:1.45rem}.actions{display:flex;gap:9px;flex-wrap:wrap}button{font:inherit;cursor:pointer;background:var(--surface);color:var(--accent);border:1px solid var(--line);border-radius:9px;padding:10px 15px}button.primary{background:#2456ac;color:#fff;border-color:#2456ac;flex:1;font-weight:600}button:focus-visible,a:focus-visible{outline:2px solid var(--accent);outline-offset:3px}#feedback{min-height:1.5em;margin:9px 0 0;color:var(--muted);font-size:.85rem}textarea{width:100%;font:inherit;background:var(--surface);color:var(--fg);border:1px solid var(--line);border-radius:8px;padding:10px;margin-top:8px}details{margin:12px 0;padding:12px;border:1px solid var(--line);border-radius:8px}summary{cursor:pointer;font-weight:600}[hidden]{display:none!important}
 @media(max-width:760px){main{padding:16px 12px 40px}.layout{display:block;margin-top:14px}.sidebar{position:static;margin-bottom:14px;padding:12px}.sidebar nav{display:flex;flex-wrap:wrap;gap:4px 14px}.sidebar a{padding:3px 0}.panel{padding:18px 16px}.unit-head{gap:8px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.bar{transition:none}}
+.lesson{margin-top:20px;border-top:1px solid var(--line);padding-top:16px}.lesson h3{font-size:1.2rem;margin:4px 0 8px}.lesson h4{font-size:1.05rem;margin:0 0 6px}.lesson h5{font-size:.95rem;margin:16px 0 5px}.exercise{margin:16px 0;border:1px solid var(--line);border-radius:12px;padding:16px}.lesson details{background:var(--surface)}.lesson details[open]>summary{border-bottom:1px solid var(--line);padding-bottom:8px;margin-bottom:10px}.lesson p{margin:8px 0}.lesson ol{padding-left:24px}.lesson li{margin:5px 0}.lesson .takeaway{border-left:3px solid var(--green);padding:6px 10px;font-size:.9rem}.proof-flow{display:grid;justify-items:center;gap:5px;text-align:center;margin:16px 0}.proof-flow>div{border:1px solid var(--line);padding:10px 12px;border-radius:8px;width:100%}.proof-flow>span{color:var(--muted)}.table-wrap{overflow-x:auto}table{border-collapse:collapse;width:100%}td,th{padding:9px 10px;border-bottom:1px solid var(--line);text-align:left}.tableau{display:grid;justify-items:center;gap:3px;border:1px solid var(--line);border-radius:10px;padding:14px;margin:12px 0}.tableau small{color:var(--muted)}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}.lesson-jump{font-size:.86rem;font-weight:600}
 </style>
+<script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},options:{skipHtmlTags:['script','noscript','style','textarea','pre','code']}};</script><script defer src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-chtml.js"></script>
 </head>
 <body><main>
 <a class="back" href="../">← Logic Study Labs</a>
 <div class="layout">
-<aside class="sidebar"><h2>학습 목차</h2><nav aria-label="학습 목차"><a href="#unit-1">1. Completeness</a><a href="#unit-2">2. Soundness</a><a href="#unit-3">3. Definitions</a><a href="#unit-4">4. Family Relations &amp; Language</a><a href="#unit-5">5. Semantic Reasoning</a><a href="#unit-6">6. Semantic Tableau</a><a href="#unit-7">7. Final Mock Exam</a></nav></aside>
+<aside class="sidebar"><h2>학습 목차</h2><nav aria-label="학습 목차"><a href="#unit-1">1. Completeness</a><a class="lesson-jump" href="#completeness-exercises">↳ 핵심 연습문제 4개</a><a href="#unit-2">2. Soundness</a><a href="#unit-3">3. Definitions</a><a href="#unit-4">4. Family Relations &amp; Language</a><a href="#unit-5">5. Semantic Reasoning</a><a href="#unit-6">6. Semantic Tableau</a><a href="#unit-7">7. Final Mock Exam</a></nav></aside>
 <article class="panel">
 <div class="top"><div><p class="eyebrow">LOGIC · FINAL EXAM</p><h1>Final Study Lab v2</h1></div><div class="count" id="count" aria-live="polite">0/23</div></div>
 <div class="progress" role="progressbar" aria-label="학습 진도" aria-valuemin="0" aria-valuemax="23" aria-valuenow="0"><div class="bar"></div></div>
 <p class="hint">자료 없이 직접 풀거나 설명할 수 있으면 체크하세요. 진도는 현재 브라우저에 자동 저장됩니다.</p>
-<section id="unit-1" class="unit"><header class="unit-head"><div><h2>Unit 1. Completeness</h2><p class="status">신규 학습</p></div><div class="meta"><span>60분</span><span class="unit-count" id="count-1">0/4</span></div></header><div class="items"><label class="task"><input type="checkbox" id="u1-1" data-unit="1"><span>Induced Interpretation — 구체적인 모델 구성</span></label><label class="task"><input type="checkbox" id="u1-2" data-unit="1"><span>Truth Lemma — HW7 Q4</span></label><label class="task"><input type="checkbox" id="u1-3" data-unit="1"><span>Degree Induction &amp; Lemma 3 — HW7 Q5</span></label><label class="task"><input type="checkbox" id="u1-4" data-unit="1"><span>Completeness Theorem — HW7 Q6</span></label></div><!-- Add future exercises for this unit here, using <details> for solutions. --></section>
+<section id="unit-1" class="unit"><header class="unit-head"><div><h2>Unit 1. Completeness</h2><p class="status">신규 학습</p></div><div class="meta"><span>60분</span><span class="unit-count" id="count-1">0/4</span></div></header><div class="items"><label class="task"><input type="checkbox" id="u1-1" data-unit="1"><span>Induced Interpretation — 구체적인 모델 구성</span></label><label class="task"><input type="checkbox" id="u1-2" data-unit="1"><span>Truth Lemma — HW7 Q4</span></label><label class="task"><input type="checkbox" id="u1-3" data-unit="1"><span>Degree Induction &amp; Lemma 3 — HW7 Q5</span></label><label class="task"><input type="checkbox" id="u1-4" data-unit="1"><span>Completeness Theorem — HW7 Q6</span></label></div>
+<div class="lesson" id="completeness-exercises">
+<p class="eyebrow">UNIT 1 · STUDY MATERIAL</p>
+<h3>Completeness Study Lab — 핵심 연습문제 4개</h3>
+<p class="hint">Exercise → Solution → Def. / Thm. → Pf. → Exam Answer. 풀이와 시험 답안을 접어 두었으니 먼저 직접 풀어 보자.</p>
+<details class="background"><summary>큰 그림 · Completed Branch의 정의와 동기</summary>
+<p>목표는 Completeness Theorem의 대우이다.</p>
+\[
+\Gamma\nvdash A\Rightarrow\Gamma\not\models A.
+\]
+<div class="proof-flow"><div>Closed tableau가 존재하지 않음</div><span>↓</span><div>Completed open branch \(B\)</div><span>↓</span><div>Induced interpretation \(I=\langle D,F\rangle\)</div><span>↓</span><div>Truth Lemma: \(B\)의 모든 signed sentence가 참</div><span>↓</span><div>\(\forall C\in\Gamma,\ I\models C\), \(I\not\models A\)</div><span>↓</span><div>\(\Gamma\not\models A\)</div></div>
+<p><strong>동기:</strong> Open은 atomic truth의 일관성을 보장하고, completed는 Truth Lemma의 귀납 단계를 위해 충분한 전개 결과가 있음을 보장한다. Induced interpretation은 모델을 구성하는 방법, Truth Lemma는 그 모델이 실제로 branch를 만족한다는 정리이다.</p>
+<h4>Completed Branch (FOL) — 강의의 규칙을 종합한 정의</h4>
+<p>명제논리의 α-type에는 두 결과 모두, β-type에는 적어도 한 결과가 필요하다. 단일 결과 규칙도 해당 결과가 필요하다. 양화사에는 다음 조건을 추가한다. 각 행은 왼쪽 signed sentence가 \(B\)에 있을 때의 조건이다.</p>
+<div class="table-wrap"><table><thead><tr><th>Signed sentence</th><th>Completion condition</th></tr></thead><tbody>
+<tr><td>\(t:(\forall x)A\)</td><td>\(\forall a\in\mathrm{Const},\ t:A_x(a)\in B\)</td></tr>
+<tr><td>\(f:(\forall x)A\)</td><td>\(\exists c\in\mathrm{Const},\ f:A_x(c)\in B\)</td></tr>
+<tr><td>\(t:(\exists x)A\)</td><td>\(\exists c\in\mathrm{Const},\ t:A_x(c)\in B\)</td></tr>
+<tr><td>\(f:(\exists x)A\)</td><td>\(\forall a\in\mathrm{Const},\ f:A_x(a)\in B\)</td></tr>
+</tbody></table></div>
+<p>Freshness는 규칙을 적용할 당시의 조건이다. 최종 branch에서는 필요한 witness가 존재하면 충분하다. 예를 들어 \(t:(\exists x)Px\)와 \(t:Pa\)가 함께 있으면 그 existential의 completion 조건은 이미 충족된다.</p>
+<p>반면 \(t:(\forall x)Px\)는 이 강의의 모든 상수를 domain으로 삼는 구성에서는 모든 상수에 대한 instance가 필요하다. \(\mathrm{Const}\)가 무한이면 completed branch가 무한일 수도 있다. Completed와 유한 시간 내 종료(termination)는 다르다. 교수님은 termination 자체는 기말에 출제하지 않는다고 설명했다.</p>
+<p class="hint">자료 위치: 중간 W6A p.18 (명제논리 Completed Branch), 기말 W10A pp.16–17 (양화사 규칙), W12A pp.13–16 (Induced Interpretation, Truth Lemma, Completeness), HW7 p.3. 위 네 조건을 모은 정의는 강의의 규칙과 HW7의 가정을 종합한 설명이며 강의자료의 문장을 그대로 인용한 것은 아니다.</p>
+</details>
+<article class="exercise" id="completeness-ex1">
+<h4>Exercise 1. Induced Interpretation</h4><p class="hint">배경지식 · W12A p.15</p>
+<p>다음 추론에 대한 tableau의 open branch가 주어져 있다.</p>
+\[
+(\exists x)Px\vdash(\forall x)Px
+\]
+<div class="tableau"><div>\(t:(\exists x)Px\)</div><div>\(f:(\forall x)Px\)</div><span>│</span><div>\(t:Pc\) <small>fresh \(c\)</small></div><span>│</span><div>\(f:Pd\) <small>fresh \(d\)</small></div><span>○</span><small>Open branch \(B\)</small></div>
+<ol type="a"><li>왜 completed이고 open인가?</li><li>모든 signed sentence를 참으로 만드는 interpretation을 구성하여라.</li><li>그 interpretation이 logical implication의 counterexample임을 보여라.</li></ol>
+<details><summary>Solution</summary>
+<p>(a) 두 witness rule의 결과가 존재하며 남은 sentence는 atomic이다. \(t:Pc\)와 \(f:Pd\)는 서로 conjugate가 아니다.</p>
+<p>(b) 모든 상수를 자기 자신으로 해석하고, \(P\)를 다음처럼 해석한다.</p>
+\[
+D=\mathrm{Const},\quad F(a)=a\ (a\in D),\quad F(P)=\{c\}.
+\]
+<p>(c) \(c\in F(P)\)이고 \(d\notin F(P)\)이므로 \(I\models Pc\), \(I\not\models Pd\). 따라서 \(I\models(\exists x)Px\)이고 \(I\not\models(\forall x)Px\)이다.</p>
+\[
+(\exists x)Px\not\models(\forall x)Px.
+\]
+</details>
+<details><summary>Def. / Thm. — Induced Interpretation</summary>
+<p>Open branch \(B\)가 유도하는 interpretation \(I=\langle D,F\rangle\)은 다음과 같이 구성한다.</p>
+\[
+\begin{aligned}
+D&=\mathrm{Const},\\
+F(a)&=a\quad(a\in\mathrm{Const}),\\
+F(P)&=\{\langle a_1,\ldots,a_n\rangle:
+t:Pa_1\cdots a_n\in B\}.
+\end{aligned}
+\]
+<p>마지막 조건은 branch에 등장하는 \(n\)-place predicate \(P\)에 적용한다. 등장하지 않는 predicate는 임의의 적절한 관계로 해석한다.</p>
+</details>
+<details><summary>Pf. — 왜 open이어야 하는가?</summary>
+<p>\(t:Pab\)와 \(f:Pab\)가 동시에 있다면 \(\langle a,b\rangle\)가 \(F(P)\)에 속하면서 동시에 속하지 않아야 한다. 불가능하다. Open branch에서는 이러한 conjugate pair가 없으므로 atomic truth를 일관되게 정할 수 있다. 복합 sentence까지 만족한다는 것은 completed 조건과 Truth Lemma를 통해 얻는다.</p>
+</details>
+<details><summary>Exam Answer — 정의 백지 암기</summary>
+<p>Let \(I=\langle D,F\rangle\) be an interpretation induced by \(B\). Put \(D=\mathrm{Const}\) and \(F(a)=a\) for every constant \(a\). For each \(n\)-place predicate \(P\) occurring in \(B\), define</p>
+\[
+F(P)=\{\langle a_1,\ldots,a_n\rangle:t:Pa_1\cdots a_n\in B\}.
+\]
+<p>Interpret predicates not occurring in \(B\) arbitrarily.</p>
+</details>
+<p class="takeaway">핵심: interpretation에서 truth를 계산하는 대신, 필요한 atomic truth에서 interpretation을 역으로 구성한다.</p>
+</article>
+<article class="exercise" id="completeness-ex2">
+<h4>Exercise 2. Truth Lemma — Base Case</h4><p class="hint">HW7 Q4</p>
+<p>Completed open branch \(B\)의 atomic signed sentences가 다음과 같다고 하자.</p>
+\[
+t:Pa,\quad f:Pb,\quad t:Rab,\quad t:Rbc,\quad f:Rba.
+\]
+<ol type="a"><li>\(F(P)\), \(F(R)\)를 구하여라.</li><li>\(Pa,Pb,Rab,Rba\)의 truth를 판정하여라.</li><li>\(f:Rba\)를 제거해도 \(Rba\)는 거짓인가?</li><li>모든 atomic signed sentence에 대해 일반화하여 증명하여라.</li></ol>
+<details><summary>Solution</summary>
+\[
+F(P)=\{a\},\qquad F(R)=\{\langle a,b\rangle,\langle b,c\rangle\}.
+\]
+\[
+I\models Pa,\quad I\not\models Pb,\quad I\models Rab,\quad I\not\models Rba.
+\]
+<p>\(t:Rba\)가 없으므로 \(f:Rba\)를 제거해도 \(R\)의 해석은 변하지 않는다. Positive atomic sentence가 해당 관계를 결정한다.</p>
+</details>
+<details><summary>Thm. — Truth Lemma</summary>
+<p>Completed tableau \(T\)의 open branch \(B\)와 그 induced interpretation \(I\)에 대하여:</p>
+\[
+\boxed{\begin{aligned}
+t:A\in B&\Rightarrow I\models A,\\
+f:A\in B&\Rightarrow I\not\models A.
+\end{aligned}}
+\]
+<p>모든 sentence에 대해 degree induction으로 증명한다. 여기서는 atomic base case를 증명한다.</p>
+</details>
+<details><summary>Pf. — Base Case</summary>
+<p><strong>True case.</strong> \(t:Pa_1\cdots a_n\in B\)이면 induced interpretation의 정의에 의해</p>
+\[
+\langle a_1,\ldots,a_n\rangle\in F(P).
+\]
+<p>\(F(a_i)=a_i\)이므로 \(\langle F(a_1),\ldots,F(a_n)\rangle\in F(P)\). Satisfaction의 atomic case에 의해 \(I\models Pa_1\cdots a_n\).</p>
+<p><strong>False case.</strong> \(f:Pa_1\cdots a_n\in B\)이면 \(B\)가 open이므로 \(t:Pa_1\cdots a_n\notin B\). 따라서</p>
+\[
+\langle a_1,\ldots,a_n\rangle\notin F(P).
+\]
+<p>\(F(a_i)=a_i\)이므로 \(\langle F(a_1),\ldots,F(a_n)\rangle\notin F(P)\). Satisfaction의 정의에 의해 \(I\not\models Pa_1\cdots a_n\). \(\square\)</p>
+</details>
+<details><summary>Exam Answer — HW7 Q4 영문 증명</summary>
+<p>Suppose that \(t:Pa_1\cdots a_n\) appears in \(B\). By the definition of the induced interpretation, \(\langle a_1,\ldots,a_n\rangle\in F(P)\). Since \(F(a_i)=a_i\) for every \(i\),</p>
+\[
+\langle F(a_1),\ldots,F(a_n)\rangle\in F(P).
+\]
+<p>Hence, by the definition of satisfaction, \(Pa_1\cdots a_n\) is true in \(I\).</p>
+<p>Now suppose that \(f:Pa_1\cdots a_n\) appears in \(B\). Since \(B\) is open, \(t:Pa_1\cdots a_n\) does not appear in \(B\). By the definition of the induced interpretation, \(\langle a_1,\ldots,a_n\rangle\notin F(P)\). Since \(F(a_i)=a_i\) for every \(i\),</p>
+\[
+\langle F(a_1),\ldots,F(a_n)\rangle\notin F(P).
+\]
+<p>Therefore, by the definition of satisfaction, \(Pa_1\cdots a_n\) is false in \(I\). \(\square\)</p>
+</details>
+<p class="takeaway">핵심: False case에서 \(B\)가 open이라는 가정을 반드시 명시한다.</p>
+</article>
+<article class="exercise" id="completeness-ex3">
+<h4>Exercise 3. Truth Lemma — Inductive Step</h4><p class="hint">HW7 Q5 · Degree Induction &amp; Lemma 3</p>
+<p>Completed open branch \(B\)에 \(f:A\)가 있고</p>
+\[
+A=(\forall x)(Px\supset Qx),\qquad C=Px\supset Qx
+\]
+<p>라고 하자.</p>
+<ol type="a"><li>어떤 signed sentence가 반드시 \(B\)에 존재해야 하는가?</li><li>\(d(A),d(C),d(C_x(c))\)를 계산하여라.</li><li>\(I\not\models Pc\supset Qc\)로부터 \(I\not\models A\)를 도출하여라.</li><li>Truth Lemma의 \(f-\forall\) case를 일반적으로 증명하여라.</li></ol>
+<details><summary>Solution</summary>
+<p>(a) Completion 조건에 의해 어떤 constant \(c\)에 대해 \(f:Pc\supset Qc\in B\).</p>
+\[
+d(A)=2,\quad d(C)=d(C_x(c))=1.
+\]
+<p>(c) Induction hypothesis로 \(I\not\models Pc\supset Qc\). \(F(c)=c\)이므로 \(c\)가 universal sentence의 counterexample이다. 이 추론은 Lemma 3으로 정당화된다.</p>
+</details>
+<details><summary>Def. / Thm. — Degree Induction &amp; Lemma 3</summary>
+<h5>Degree</h5>
+\[
+\begin{aligned}
+d(A)&=0 \quad(A\text{ atomic}),\\
+d(\neg A)&=d(A)+1,\\
+d(A*B)&=\max(d(A),d(B))+1,\\
+d((\forall x)A)&=d(A)+1,\\
+d((\exists x)A)&=d(A)+1.
+\end{aligned}
+\]
+<p>여기서 \(*\)는 binary connective이다. 치환은 connective 및 quantifier 구조를 바꾸지 않으므로 \(d(A_x(c))=d(A)\).</p>
+<p>IH는 현재 sentence보다 degree가 작은 모든 sentence에 대해 성립한다고 가정한다. \(Pc\)는 \((\forall x)Px\)의 직접적인 subformula가 아니지만 degree가 작으므로 IH를 적용할 수 있다.</p>
+<h5>Lemma 3</h5>
+<p>모든 \(d\in D\)에 대해 \(F(c)=d\)인 constant \(c\in C\)가 존재한다고 하자. 그러면</p>
+\[
+\begin{aligned}
+I,s\models(\forall x)A
+&\iff \forall c\in C,\ I,s\models A_x(c),\\
+I,s\models(\exists x)A
+&\iff \exists c\in C,\ I,s\models A_x(c).
+\end{aligned}
+\]
+<p>Induced interpretation은 \(D=\mathrm{Const}\), \(F(c)=c\)이므로 이 가정을 자동으로 충족한다.</p>
+<p><strong>가정이 필요한 예:</strong> \(D=\{1,2\}, F(P)=\{1\}\)이고 모든 상수가 1을 가리킨다면 모든 \(Pc\)가 참이지만 \((\forall x)Px\)는 거짓이다. 원소 2를 지칭하는 상수가 없기 때문이다.</p>
+<h5>Lemma 3 — universal case 증명</h5>
+\[
+\begin{aligned}
+I,s\models(\forall x)A
+&\iff \forall d\in D,\ I,s[x|d]\models A\\
+&\iff \forall c\in C,\ I,s[x|F(c)]\models A\\
+&\iff \forall c\in C,\ I,s\models A_x(c).
+\end{aligned}
+\]
+<p>첫 동치는 Satisfaction, 둘째는 domain을 모든 상수가 cover한다는 가정, 마지막은 Lemma 2*에 의한다.</p>
+</details>
+<details><summary>Pf. — Truth Lemma의 f-∀ case</summary>
+<p>가정: \(f:(\forall x)A\in B\). \(B\)가 completed이므로 어떤 constant \(c\)에 대해 \(f:A_x(c)\in B\).</p>
+\[
+d(A_x(c))=d(A)<d((\forall x)A).
+\]
+<p>따라서 IH에 의해 \(I\not\models A_x(c)\).</p>
+<p>Induced interpretation의 정의로 \(D=\mathrm{Const}\), \(F(a)=a\)이므로 모든 domain 원소가 constant에 의해 지칭된다. Lemma 3에 의해</p>
+\[
+I\models(\forall x)A\iff
+\forall a\in\mathrm{Const},\ I\models A_x(a).
+\]
+<p>\(I\not\models A_x(c)\)이므로 우변이 성립하지 않는다. 따라서 \(I\not\models(\forall x)A\). \(\square\)</p>
+</details>
+<details><summary>Exam Answer — HW7 Q5 영문 증명</summary>
+<p>Suppose that \(f:(\forall x)A\) appears in \(B\). Since \(B\) is completed, by the \(f-\forall\) rule, there is a constant \(c\) such that \(f:A_x(c)\) appears in \(B\). Notice that</p>
+\[
+d(A_x(c))=d(A)<d((\forall x)A).
+\]
+<p>By the induction hypothesis, \(A_x(c)\) is false in \(I\). Since \(I\) is induced by \(B\), \(D=\mathrm{Const}\) and \(F(a)=a\) for every constant \(a\). Thus every element of \(D\) is denoted by some constant.</p>
+<p>By Lemma 3, \((\forall x)A\) is true in \(I\) if and only if \(A_x(a)\) is true in \(I\) for every constant \(a\). Since \(A_x(c)\) is false in \(I\), \((\forall x)A\) is false in \(I\). \(\square\)</p>
+</details>
+<p class="takeaway">핵심: Completed Branch → Degree → IH → Lemma 3. IH와 Lemma 3을 적용할 수 있는 가정을 모두 명시한다.</p>
+</article>
+<article class="exercise" id="completeness-ex4">
+<h4>Exercise 4. Completeness Theorem</h4><p class="hint">HW7 Q6</p>
+<p>Exercise 1의 completed open tableau를 다시 사용하자.</p>
+\[
+(\exists x)Px\vdash(\forall x)Px
+\]
+<ol type="a"><li>Truth Lemma를 이용해 initial signed sentence의 truth를 설명하여라.</li><li>Logical implication이 성립하지 않음을 보여라.</li><li>일반적으로 \(\Gamma\models A\Rightarrow\Gamma\vdash A\)를 증명하여라.</li></ol>
+<details><summary>Solution</summary>
+<p>Initial list의 \(t:(\exists x)Px,\ f:(\forall x)Px\)가 모두 open branch \(B\)에 속한다. \(B\)의 induced interpretation에 Truth Lemma를 적용하면</p>
+\[
+I\models(\exists x)Px,\quad I\not\models(\forall x)Px.
+\]
+<p>따라서 \((\exists x)Px\not\models(\forall x)Px\). Exercise 1에서는 직접 계산한 truth를 여기서는 Truth Lemma로 한 번에 정당화했다.</p>
+</details>
+<details><summary>Thm. — Completeness Theorem</summary>
+<p>유한한 sentence 집합 \(\Gamma\)와 sentence \(A\)에 대해</p>
+\[
+\boxed{\Gamma\models A\Rightarrow\Gamma\vdash A}.
+\]
+<p>대우 \(\Gamma\nvdash A\Rightarrow\Gamma\not\models A\)를 증명한다.</p>
+</details>
+<details><summary>Pf. — Completeness</summary>
+<p>\(\Gamma\nvdash A\)라고 가정한다. 추론에 대한 completed tableau \(T\)를 선택한다. Closed tableau가 존재하지 않으므로 \(T\)는 closed가 아니며 open branch \(B\)를 갖는다.</p>
+<p>\(I\)를 \(B\)가 유도하는 interpretation이라고 하자. Initial list는 모든 branch에 포함되므로</p>
+\[
+\forall C\in\Gamma,\ t:C\in B,\qquad f:A\in B.
+\]
+<p>Truth Lemma에 의해</p>
+\[
+\forall C\in\Gamma,\ I\models C,\qquad I\not\models A.
+\]
+<p>따라서 \(I\)는 logical implication에 대한 counterexample이고 \(\Gamma\not\models A\). 대우에 의해 정리가 성립한다. \(\square\)</p>
+<p class="hint">강의/HW7의 증명 구조를 따른다. 전체 이론에서는 공정한 전개로 completed tableau의 존재(무한한 경우 포함) 및 open branch를 확보하는 단계도 정당화해야 한다. 시험에서는 termination 이론을 별도로 다루지 않는다.</p>
+</details>
+<details><summary>Exam Answer — HW7 Q6 영문 증명</summary>
+<p>We prove the contrapositive. Suppose that \(A\) is not deducible from \(\Gamma\). Let \(T\) be a completed tableau for the inference from \(\Gamma\) to \(A\). Since \(A\) is not deducible from \(\Gamma\), \(T\) is not closed. Hence, \(T\) has an open branch \(B\).</p>
+<p>Let \(I\) be an interpretation induced by \(B\). By the construction of the initial list, \(t:C\) appears in \(B\) for every sentence \(C\in\Gamma\), and \(f:A\) appears in \(B\).</p>
+<p>By the Truth Lemma, every signed sentence in \(B\) is true in \(I\). Therefore, every sentence in \(\Gamma\) is true in \(I\), whereas \(A\) is not true in \(I\). Hence, \(A\) is not logically implied by \(\Gamma\). This establishes the contrapositive and completes the proof. \(\square\)</p>
+</details>
+<p class="takeaway">핵심: 닫히지 않은 tableau로부터 counterexample을 구성한다.</p>
+</article>
+<details><summary>최종 백지 테스트</summary>
+<ol><li>Induced Interpretation의 \(D,F(a),F(P)\)를 정확히 작성한다.</li><li>HW7 Q4의 true/false atomic case를 증명한다.</li><li>Degree induction이 필요한 이유를 설명한다.</li><li>Lemma 3의 가정과 결론, induced interpretation에서의 적용 근거를 작성한다.</li><li>HW7 Q5를 Completed → Degree → IH → Lemma 3 순으로 증명한다.</li><li>HW7 Q6을 대우 → Open Branch → Induced Interpretation → Truth Lemma → Counterexample 순으로 증명한다.</li></ol>
+<p>완료했으면 위의 기존 Unit 1 체크리스트를 표시한다.</p>
+</details>
+<p class="hint">출처 및 범위: 앞선 채팅의 Unit 1 학습 콘텐츠, HW7 Q4–Q6, W12A, Final Talk. 영문 답안은 학습용 모범 답안이며 교수님의 공식 풀이가 아니다.</p>
+</div></section>
 <section id="unit-2" class="unit"><header class="unit-head"><div><h2>Unit 2. Soundness</h2><p class="status">복습</p></div><div class="meta"><span>45분</span><span class="unit-count" id="count-2">0/3</span></div></header><div class="items"><label class="task"><input type="checkbox" id="u2-1" data-unit="2"><span>Conjunction rule — HW7 Q1</span></label><label class="task"><input type="checkbox" id="u2-2" data-unit="2"><span>Interpretation Modification &amp; Lemma 1 — HW7 Q2</span></label><label class="task"><input type="checkbox" id="u2-3" data-unit="2"><span>Fresh Constant &amp; Lemma 2* — HW7 Q3</span></label></div><!-- Add future exercises for this unit here, using <details> for solutions. --></section>
 <section id="unit-3" class="unit"><header class="unit-head"><div><h2>Unit 3. Definitions</h2><p class="status">정확한 암기</p></div><div class="meta"><span>30분</span><span class="unit-count" id="count-3">0/4</span></div></header><div class="items"><label class="task"><input type="checkbox" id="u3-1" data-unit="3"><span>Individual Symbol의 해석</span></label><label class="task"><input type="checkbox" id="u3-2" data-unit="3"><span>Satisfaction의 전체 귀납적 정의</span></label><label class="task"><input type="checkbox" id="u3-3" data-unit="3"><span>Truth의 정의</span></label><label class="task"><input type="checkbox" id="u3-4" data-unit="3"><span>Logical Implication의 두 가지 정의</span></label></div><!-- Add future exercises for this unit here, using <details> for solutions. --></section>
 <section id="unit-4" class="unit"><header class="unit-head"><div><h2>Unit 4. Family Relations &amp; Language</h2><p class="status">보충 학습</p></div><div class="meta"><span>30분</span><span class="unit-count" id="count-4">0/3</span></div></header><div class="items"><label class="task"><input type="checkbox" id="u4-1" data-unit="4"><span>Family Tree를 이용한 FOL 번역</span></label><label class="task"><input type="checkbox" id="u4-2" data-unit="4"><span>영어 → FOL 번역</span></label><label class="task"><input type="checkbox" id="u4-3" data-unit="4"><span>Free occurrence 및 Substitution</span></label></div><!-- Add future exercises for this unit here, using <details> for solutions. --></section>
